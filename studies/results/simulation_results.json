@@ -1,0 +1,43 @@
+{
+  "seed": 2026,
+  "bank_size": 500,
+  "ability_recovery": {
+    "n_learners": 300,
+    "n_items_each": 40,
+    "correlation": 0.9779,
+    "rmse": 0.2251,
+    "mean_reported_se": 0.216
+  },
+  "efficiency": [
+    {
+      "target_se": 0.4,
+      "mean_items_adaptive": 8.45,
+      "mean_items_fixed": 23.73,
+      "pct_fewer_items": 64.39,
+      "n_learners_paired": 200
+    },
+    {
+      "target_se": 0.35,
+      "mean_items_adaptive": 11.59,
+      "mean_items_fixed": 34.03,
+      "pct_fewer_items": 65.93,
+      "n_learners_paired": 199
+    },
+    {
+      "target_se": 0.3,
+      "mean_items_adaptive": 17.8,
+      "mean_items_fixed": 49.04,
+      "pct_fewer_items": 63.7,
+      "n_learners_paired": 200
+    }
+  ],
+  "calibration_recovery": {
+    "n_learners": 800,
+    "n_items": 40,
+    "response_density": 0.6,
+    "correlation_difficulty": 0.9905,
+    "rmse_difficulty": 0.1918,
+    "correlation_discrimination": 0.8762,
+    "correlation_theta": 0.9023
+  }
+}

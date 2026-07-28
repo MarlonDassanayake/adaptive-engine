@@ -1,0 +1,26 @@
+name: calibrate-items
+
+# Manual-trigger only: fits IRT item parameters from the platform's attempt
+# history (seeding sparse items from the editorial difficulty grade) and
+# writes adaptive_item_params. Run once before the A/B experiment starts,
+# then DO NOT re-run until the experiment ends - the pre-registration
+# freezes item parameters so both arms are scored identically.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  calibrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e . "psycopg[binary]"
+      - name: Calibrate
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python integration/calibrate_items.py
